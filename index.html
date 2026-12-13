@@ -16,6 +16,8 @@
     </script>
 
     <meta name="google-site-verification" content="jn0aRuFLoJXM00BqgfEZUs6v0UHApAwEde-mk98tezQ">
+    <meta name="google-site-verification" content="OirScTW4N5eS2By8khCmUti4T1D_yWtkZtPbvmzILoY">
+    <meta name="msvalidate.01" content="8C5D4C36130E513D4CC700F465C1B6BA">
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="Fadipe Ayomide John - Computer Engineering Graduate (Distinction) | Technical Mentor | Web Developer. View my projects, skills, and experience.">
@@ -54,8 +56,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ayomidefadipe.vercel.app/">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#1a2a6c">
-    <meta name="msapplication-TileColor" content="#1a2a6c">
+    <meta name="theme-color" content="#0A0F1E">
+    <meta name="msapplication-TileColor" content="#0A0F1E">
     <meta name="msapplication-config" content="/browserconfig.xml">
 
     <!-- Apple Meta Tags -->
@@ -82,8 +84,14 @@
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
 
-    <!-- Bing Webmaster Tools -->
-    <meta name="msvalidate.01" content="8C5D4C36130E513D4CC700F465C1B6BA">
+    <!-- Three.js ES Module Import Map -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+    </script>
 
     <!-- Schema.org Structured Data: Person -->
     <script type="application/ld+json">
@@ -143,109 +151,58 @@
     </script>
 
     <title>Fadipe Ayomide John - Web Developer Portfolio</title>
-
-    <style>
-        .qr-container {
-            position: relative;
-            width: fit-content;
-            max-width: 100%;
-            box-sizing: border-box;
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            margin: 20px auto;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        #qrcode {
-            width: 300px;
-            max-width: 100%;
-            margin-inline: auto;
-        }
-
-        #qrcode img,
-        #qrcode canvas {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            margin-inline: auto;
-        }
-
-        /* Center Logo */
-        .qr-logo {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80px;
-            height: 80px;
-            background: black;
-            color: white;
-            border-radius: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 28px;
-            font-weight: bold;
-            font-family: Poppins, sans-serif;
-            border: 5px solid white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .qr-logo span {
-            color: #1e90ff;
-        }
-
-        @media (max-width: 480px) {
-            #qrcode {
-                width: 250px;
-            }
-
-            .qr-logo {
-                width: 70px;
-                height: 70px;
-                font-size: 24px;
-            }
-        }
-    </style>
-
-    <meta name="google-site-verification" content="OirScTW4N5eS2By8khCmUti4T1D_yWtkZtPbvmzILoY" />
 </head>
 
 <body>
     <!-- Navigation & Header -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
+            <a href="#home" class="logo">
                 <i class="fas fa-code" aria-hidden="true"></i>
                 <span>AYOMIDE.DEV</span>
-            </div>
+            </a>
 
-            <button
-                class="menu-toggle"
-                id="mobile-menu"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-controls="primary-navigation"
-                aria-expanded="false"
-            >
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+            <div class="nav-actions">
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Toggle color theme"
+                    title="Toggle theme"
+                >
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="mobile-menu"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="primary-navigation"
+                    aria-expanded="false"
+                >
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
 
             <ul class="nav-menu" id="primary-navigation">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Interactive 3D Canvas -->
     <header id="home" class="hero">
+        <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
         <div class="hero-content">
             <h1>Fadipe Ayomide John.</h1>
             <p class="tagline">Computer Engineering Graduate (Distinction) | Technical Mentor | Web Developer</p>
@@ -370,11 +327,11 @@
                 <div class="tech-tags">
                     <span class="tech-tag">HTML5/CSS3</span>
                     <span class="tech-tag">JavaScript</span>
-                    <span class="tech-tag">Netlify</span>
+                    <span class="tech-tag">Vercel</span>
                 </div>
                 <div class="project-links">
                     <a href="#" class="project-link"><i class="fas fa-code" aria-hidden="true"></i> View Code</a>
-                    <a href="https://fadipe-ayomide-j.vercel.app" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
+                    <a href="https://fadipe-ayomide-j.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo</a>
                 </div>
             </div>
 
@@ -393,14 +350,14 @@
                     <span class="tech-tag">Mentorship</span>
                 </div>
                 <div class="project-links">
-                    <a href="#" class="project-link"><i class="fas fa-award" aria-hidden="true"></i> Recognition</a>
+                    <a href="awards.html" class="project-link"><i class="fas fa-award" aria-hidden="true"></i> Recognition</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Awards Preview Section -->
-    <section class="awards-preview-section">
+    <section id="awards" class="awards-preview-section">
         <div class="container">
             <div class="awards-preview-wrapper">
                 <div class="awards-preview-content">
@@ -492,11 +449,11 @@
                     <div class="info-card">
                         <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <h4>Location</h4>
-                        <p>Lagos, Nigeria</p>
+                        <p>Ogun / Lagos, Nigeria</p>
                     </div>
                 </div>
 
-                <form name="contact" class="contact-form" id="contactForm">
+                <form name="contact" class="contact-form" id="contactForm" novalidate>
                     <div class="form-group">
                         <label for="name">Full Name *</label>
                         <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
@@ -558,7 +515,7 @@
                 <!-- QR Code Section -->
                 <div class="qr-container">
                     <div id="qrcode" aria-label="QR code linking to the portfolio"></div>
-                    <button type="button" onclick="downloadQRWithLogo()" class="btn primary" style="margin-top: 20px; width: 100%;">
+                    <button type="button" id="downloadQrBtn" class="btn primary qr-download-btn">
                         <i class="fas fa-download" aria-hidden="true"></i> Download QR Code with Logo
                     </button>
                 </div>
@@ -581,7 +538,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p class="copyright">&copy; 2026 Fadipe Ayomide John. Built with HTML/CSS/JS | Deployed on Netlify</p>
+                <p class="copyright">&copy; 2026 Fadipe Ayomide John. Built with HTML/CSS/JS &amp; Three.js | Deployed on Vercel</p>
             </div>
         </div>
     </footer>
@@ -591,103 +548,199 @@
         <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script>
-        const menu = document.querySelector('#mobile-menu');
-        const menuLinks = document.querySelector('.nav-menu');
-
-        if (menu && menuLinks) {
-            menu.addEventListener('click', function () {
-                const isOpen = menuLinks.classList.toggle('active');
-                menu.setAttribute('aria-expanded', String(isOpen));
-                menu.setAttribute(
-                    'aria-label',
-                    isOpen ? 'Close navigation menu' : 'Open navigation menu'
-                );
-            });
-        }
-    </script>
-
-    <!-- Generate QR Code -->
+    <!-- QRCode.js Library -->
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
-    <script>
-        // Generate the QR code
-        document.addEventListener("DOMContentLoaded", function () {
-            const qrContainer = document.getElementById("qrcode");
+    <!-- Three.js 3D Hero Scene (ES Module) -->
+    <script type="module">
+        import * as THREE from 'three';
 
-            if (!qrContainer || typeof QRCode === "undefined") {
-                return;
+        const canvas = document.getElementById('hero-3d-canvas');
+        const hero = document.getElementById('home');
+
+        if (canvas && hero) {
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(
+                    50,
+                    hero.clientWidth / Math.max(hero.clientHeight, 1),
+                    0.1,
+                    100
+                );
+                camera.position.z = 5.2;
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(hero.clientWidth, hero.clientHeight);
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 1.15;
+
+                // Lighting: Electric Blue key light + Luminous Violet rim light
+                const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.7);
+                scene.add(ambientLight);
+
+                const blueKeyLight = new THREE.PointLight(0x3b82f6, 18, 25);
+                blueKeyLight.position.set(4, 3, 4);
+                scene.add(blueKeyLight);
+
+                const violetRimLight = new THREE.PointLight(0x8b5cf6, 16, 25);
+                violetRimLight.position.set(-4, -2, 3);
+                scene.add(violetRimLight);
+
+                // Central Sculptural Core: Icosahedron + Wireframe Cage
+                const coreGroup = new THREE.Group();
+
+                const solidGeo = new THREE.IcosahedronGeometry(1.35, 1);
+                const solidMat = new THREE.MeshStandardMaterial({
+                    color: 0x121a30,
+                    roughness: 0.25,
+                    metalness: 0.75
+                });
+                const solidMesh = new THREE.Mesh(solidGeo, solidMat);
+                coreGroup.add(solidMesh);
+
+                const wireGeo = new THREE.IcosahedronGeometry(1.52, 1);
+                const wireMat = new THREE.MeshBasicMaterial({
+                    color: 0x3b82f6,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.35
+                });
+                const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+                coreGroup.add(wireMesh);
+
+                // Orbital Violet Ring
+                const ringGeo = new THREE.TorusGeometry(2.05, 0.02, 16, 100);
+                const ringMat = new THREE.MeshBasicMaterial({
+                    color: 0x8b5cf6,
+                    transparent: true,
+                    opacity: 0.55
+                });
+                const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+                ringMesh.rotation.x = Math.PI * 0.35;
+                coreGroup.add(ringMesh);
+
+                scene.add(coreGroup);
+
+                // Particle Constellation (kept lightweight for mobile GPUs)
+                const particleCount = window.innerWidth < 768 ? 140 : 280;
+                const positions = new Float32Array(particleCount * 3);
+                const colors = new Float32Array(particleCount * 3);
+
+                const blueColor = new THREE.Color(0x3b82f6);
+                const violetColor = new THREE.Color(0x8b5cf6);
+
+                for (let i = 0; i < particleCount; i++) {
+                    const i3 = i * 3;
+                    positions[i3] = (Math.random() - 0.5) * 11;
+                    positions[i3 + 1] = (Math.random() - 0.5) * 7;
+                    positions[i3 + 2] = (Math.random() - 0.5) * 7;
+
+                    const mixed = blueColor.clone().lerp(violetColor, Math.random());
+                    colors[i3] = mixed.r;
+                    colors[i3 + 1] = mixed.g;
+                    colors[i3 + 2] = mixed.b;
+                }
+
+                const particleGeo = new THREE.BufferGeometry();
+                particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+                const particleMat = new THREE.PointsMaterial({
+                    size: 0.055,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: 0.85
+                });
+
+                const particles = new THREE.Points(particleGeo, particleMat);
+                scene.add(particles);
+
+                // Pointer Parallax
+                let targetX = 0;
+                let targetY = 0;
+                let currentX = 0;
+                let currentY = 0;
+
+                const onPointerMove = (e) => {
+                    const rect = hero.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                    targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                };
+
+                hero.addEventListener('pointermove', onPointerMove, { passive: true });
+
+                // Resize Handler
+                const onResize = () => {
+                    const width = hero.clientWidth;
+                    const height = Math.max(hero.clientHeight, 1);
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(width, height);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                };
+
+                window.addEventListener('resize', onResize, { passive: true });
+
+                // Pause animation when hero is offscreen or tab is hidden
+                let isVisible = true;
+                let rafId = null;
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        isVisible = entries[0].isIntersecting && !document.hidden;
+                        if (isVisible && !rafId) {
+                            animate();
+                        }
+                    },
+                    { threshold: 0.05 }
+                );
+                observer.observe(hero);
+
+                document.addEventListener('visibilitychange', () => {
+                    isVisible = !document.hidden;
+                    if (isVisible && !rafId) {
+                        animate();
+                    }
+                });
+
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    if (!isVisible) {
+                        rafId = null;
+                        return;
+                    }
+                    rafId = requestAnimationFrame(animate);
+
+                    const elapsed = clock.getElapsedTime();
+                    currentX += (targetX - currentX) * 0.05;
+                    currentY += (targetY - currentY) * 0.05;
+
+                    coreGroup.rotation.y = elapsed * 0.22 + currentX * 0.65;
+                    coreGroup.rotation.x = Math.sin(elapsed * 0.4) * 0.15 - currentY * 0.45;
+                    coreGroup.position.y = Math.sin(elapsed * 1.1) * 0.12;
+
+                    ringMesh.rotation.z = elapsed * 0.35;
+                    particles.rotation.y = elapsed * 0.04 + currentX * 0.15;
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            } catch (err) {
+                canvas.style.display = 'none';
+                console.warn('3D WebGL fallback active:', err);
             }
-
-            qrContainer.innerHTML = "";
-
-            new QRCode(qrContainer, {
-                text: "https://ayomidefadipe.vercel.app",
-                width: 300,
-                height: 300,
-                colorDark: "#0a1f4d",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H,
-                margin: 1
-            });
-        });
-
-        // Download the QR code with the centered FAJ logo
-        function downloadQRWithLogo() {
-            const container = document.getElementById("qrcode");
-            const canvas = container ? container.querySelector("canvas") : null;
-
-            if (!canvas) {
-                alert("Please wait, QR code is still generating...");
-                return;
-            }
-
-            const finalCanvas = document.createElement("canvas");
-            finalCanvas.width = 300;
-            finalCanvas.height = 300;
-
-            const ctx = finalCanvas.getContext("2d");
-            if (!ctx) {
-                alert("Your browser could not create the QR code image. Please try again.");
-                return;
-            }
-
-            // Draw QR code
-            ctx.drawImage(canvas, 0, 0, 300, 300);
-
-            // White box with centered FAJ
-            const boxSize = 72;
-            const x = (300 - boxSize) / 2;
-            const y = (300 - boxSize) / 2;
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(x, y, boxSize, boxSize);
-
-            ctx.strokeStyle = "#0a1f4d";
-            ctx.lineWidth = 5;
-            ctx.strokeRect(x, y, boxSize, boxSize);
-
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.font = "bold 31px Poppins, sans-serif";
-
-            ctx.fillStyle = "#0a1f4d";
-            ctx.fillText("F", x + 18, y + 36);
-
-            ctx.fillStyle = "#1e90ff";
-            ctx.fillText("A", x + 36, y + 36);
-
-            ctx.fillStyle = "#0a1f4d";
-            ctx.fillText("J", x + 54, y + 36);
-
-            const link = document.createElement("a");
-            link.download = "Fadipe-Ayomide-John-QR-Code.png";
-            link.href = finalCanvas.toDataURL("image/png");
-            link.click();
         }
     </script>
 
-    <script src="contact.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
